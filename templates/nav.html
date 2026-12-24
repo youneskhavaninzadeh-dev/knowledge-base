@@ -7,7 +7,7 @@
 <a href="{% url 'search' %}" {% if page == "search" %}class="active"{% endif %}>{% icon "search" %} جستجو</a>
 {% if user.can_write %}<a href="{% url 'quality-report' %}" {% if page == "quality-report" %}class="active"{% endif %}>{% icon "chart" %} گزارش کیفیت</a>{% endif %}
 {% if user.is_kb_admin %}<a href="{% url 'user-list' %}" {% if page == "user-list" %}class="active"{% endif %}>{% icon "users" %} کاربران</a>{% endif %}
-{% if user.is_kb_admin and user.is_staff %}<a href="{% url 'admin:index' %}">{% icon "settings" %} مدیریت</a>{% endif %}
+{% if user.is_kb_admin and user.is_staff %}<a href="{% url 'admin:index' %}">{% icon "settings" %} دسته‌ها و پنل</a>{% endif %}
 {% endwith %}
 <a href="{% url 'profile' %}" title="{{ user.get_role_display }}">{% icon "user" %} {{ user.get_full_name|default:user.username }}</a>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">{% icon "logout" %} خروج</button></form>
