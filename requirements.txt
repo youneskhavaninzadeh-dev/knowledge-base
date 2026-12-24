@@ -1,0 +1,4 @@
+Django>=5.2.8,<6
+Markdown>=3.11,<4
+nh3>=0.3
+playwright>=1.66,<2
