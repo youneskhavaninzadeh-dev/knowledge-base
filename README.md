@@ -10,4 +10,6 @@ Persian (RTL) organisational knowledge base: articles, tags, full-text search, v
 
 The UI uses the IRANYekan font, which is proprietary and therefore not in this repository. With your own licence, copy `IRANYekanRegular.ttf`, `IRANYekanBold.ttf` and `IRANYekanBlack.ttf` into `static/fonts/`.
 
+On Windows you can also double-click `run-unit-tests.bat` or `run-e2e-tests.bat`.
+
 Work report: `REPORT.txt`. E2E scenarios: `docs/E2E_SCENARIOS.txt`.
