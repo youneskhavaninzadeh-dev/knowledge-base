@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}درخواست حساب کاربری{% endblock %}
+{% block content %}
+<form method="post" class="card">
+  <h1>{% icon "user-plus" 24 %} درخواست حساب کاربری</h1>
+  <p class="muted">پس از بررسی مدیر، نام کاربری و رمز به ایمیلی که وارد می‌کنید فرستاده می‌شود.</p>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="grid" style="align-items:start">
+    {% for field in form %}{% if field.name != "website" %}<div>{{ field.label_tag }} {{ field }} {{ field.errors }}</div>{% endif %}{% endfor %}
+  </div>
+  <div class="hp" aria-hidden="true">{{ form.website }}</div>
+  <p class="actions"><button type="submit">{% icon "check" %} ارسال درخواست</button> <a class="btn secondary" href="/">بازگشت</a></p>
+</form>
+{% endblock %}

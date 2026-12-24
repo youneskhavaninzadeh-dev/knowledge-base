@@ -98,3 +98,7 @@ a.card.stat { display: flex; gap: .9rem; align-items: center; }
   .hero { grid-template-columns: 1fr; padding: 1.5rem; }
   .topbar { position: static; padding: .6rem 1rem; }
 }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.accent:hover { background: #B45309; color: #fff; }
+.count { background: var(--accent); color: #fff; border-radius: 99px; padding: 0 .45rem; font-size: .75rem; }
+.hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

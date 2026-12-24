@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 
-from .models import User
+from .models import AccountRequest, User
 
 
 class UserForm(forms.ModelForm):
@@ -23,6 +23,8 @@ class UserForm(forms.ModelForm):
         self.fields["username"].help_text = "فقط حروف، عدد و @ . + - _"
         self.fields["first_name"].required = True
         self.fields["last_name"].required = True
+        if "email" in (kwargs.get("initial") or {}):
+            self.fields["email"].required = True
         if self.is_new:
             self.fields["password"].required = True
             self.fields["password"].help_text = "حداقل ۸ نویسه. کاربر پس از ورود می‌تواند آن را تغییر دهد."
@@ -54,3 +56,24 @@ class UserForm(forms.ModelForm):
             user.must_change_password = True
         user.save()
         return user
+
+
+MAX_PENDING_REQUESTS = 200
+
+
+class AccountRequestForm(forms.ModelForm):
+    # Hidden from people by CSS; simple bots fill every field.
+    website = forms.CharField(required=False, label="", widget=forms.TextInput(attrs={"tabindex": "-1", "autocomplete": "off"}))
+
+    class Meta:
+        model = AccountRequest
+        fields = ["first_name", "last_name", "email", "department", "job_title", "phone", "note"]
+        widgets = {"note": forms.Textarea(attrs={"rows": 3})}
+
+    def clean(self):
+        data = super().clean()
+        if data.get("website"):
+            raise ValidationError("درخواست پذیرفته نشد.")
+        if AccountRequest.objects.filter(status=AccountRequest.Status.PENDING).count() >= MAX_PENDING_REQUESTS:
+            raise ValidationError("فعلاً امکان ثبت درخواست جدید نیست. با مدیر سامانه تماس بگیرید.")
+        return data
