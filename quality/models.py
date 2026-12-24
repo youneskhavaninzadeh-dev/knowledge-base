@@ -28,3 +28,24 @@ class Feedback(models.Model):
 
     class Meta:
         ordering = ["resolved", "-created_at"]
+
+
+class Reaction(models.Model):
+    """One like (+1) or dislike (-1) per user and feedback."""
+
+    feedback = models.ForeignKey(Feedback, on_delete=models.CASCADE, related_name="reactions")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    value = models.SmallIntegerField(choices=[(1, "like"), (-1, "dislike")])
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["feedback", "user"], name="one_reaction_per_user")]
+
+
+class Reply(models.Model):
+    feedback = models.ForeignKey(Feedback, on_delete=models.CASCADE, related_name="replies")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    message = models.TextField("پاسخ", max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "pk"]

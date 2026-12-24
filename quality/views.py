@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -8,8 +9,8 @@ from django.views.decorators.http import require_POST
 from articles.models import Article
 from articles.views import get_visible_article
 
-from .forms import FeedbackForm, RatingForm
-from .models import Feedback, Rating
+from .forms import FeedbackForm, RatingForm, ReplyForm
+from .models import Feedback, Rating, Reaction
 
 
 @login_required
@@ -66,3 +67,40 @@ def report(request):
         open_feedback=Count("feedback", filter=Q(feedback__resolved=False))
     ).order_by("quality_score", "-open_feedback")
     return render(request, "quality/report.html", {"articles": articles})
+
+
+def _visible_feedback(request, pk):
+    feedback = get_object_or_404(Feedback, pk=pk)
+    return feedback, get_visible_article(request, feedback.article_id)
+
+
+def _back_to(article, feedback):
+    return redirect(f"{article.get_absolute_url()}#feedback-{feedback.pk}")
+
+
+@login_required
+@require_POST
+def react(request, pk):
+    feedback, article = _visible_feedback(request, pk)
+    value = {"like": 1, "dislike": -1}.get(request.POST.get("kind"))
+    if value:
+        with transaction.atomic():
+            current = Reaction.objects.filter(feedback=feedback, user=request.user).first()
+            if current and current.value == value:
+                current.delete()  # pressing the same button again withdraws it
+            else:
+                Reaction.objects.update_or_create(feedback=feedback, user=request.user, defaults={"value": value})
+    return _back_to(article, feedback)
+
+
+@login_required
+@require_POST
+def reply(request, pk):
+    feedback, article = _visible_feedback(request, pk)
+    form = ReplyForm(request.POST)
+    if form.is_valid():
+        form.instance.feedback, form.instance.user = feedback, request.user
+        form.save()
+    else:
+        messages.error(request, "متن پاسخ خالی یا بیش از حد طولانی است.")
+    return _back_to(article, feedback)

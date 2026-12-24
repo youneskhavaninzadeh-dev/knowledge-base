@@ -21,6 +21,8 @@ ICONS = {
     "history": '<path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
     "trash": '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
     "star": '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
+    "like": '<path d="M7 10v11H3V10z"/><path d="M7 10l4-7c2 0 3 1 3 3l-1 4h6a2 2 0 012 2.4l-1.5 7A2 2 0 0117.5 21H7"/>',
+    "dislike": '<path d="M7 14V3H3v11z"/><path d="M7 14l4 7c2 0 3-1 3-3l-1-4h6a2 2 0 002-2.4l-1.5-7A2 2 0 0017.5 3H7"/>',
     "check": '<path d="M4 12l5 5L20 6"/>',
     "message": '<path d="M4 4h16v13H9l-5 4z"/>',
     "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',

@@ -14,11 +14,34 @@
 <section class="card" id="feedback">
   <h2>{% icon "message" 22 %} بازخورد</h2>
   {% for item in feedback %}
-    <div class="row">
-      <div><span class="badge">{{ item.get_kind_display }}</span> {{ item.message }}
-        <span class="muted">— {{ item.user.get_full_name|default:item.user.username }}</span></div>
-      {% if item.resolved %}<span class="badge ok">رسیدگی شد</span>
-      {% elif can_edit %}<form method="post" action="{% url 'feedback-resolve' item.pk %}">{% csrf_token %}<button class="secondary">{% icon "check" %} رسیدگی شد</button></form>{% endif %}
+    <div class="feedback-item" id="feedback-{{ item.pk }}">
+      <div class="row">
+        <div><strong>{% icon "user" 15 %} {{ item.user.get_full_name|default:item.user.username }}</strong>
+          <span class="badge">{{ item.get_kind_display }}</span>
+          <span class="muted">{{ item.created_at|date:"Y/m/d H:i" }}</span></div>
+        {% if item.resolved %}<span class="badge ok">رسیدگی شد</span>
+        {% elif can_edit %}<form method="post" action="{% url 'feedback-resolve' item.pk %}">{% csrf_token %}<button class="secondary">{% icon "check" %} رسیدگی شد</button></form>{% endif %}
+      </div>
+      <div>{{ item.message|linebreaksbr }}</div>
+      <form method="post" action="{% url 'feedback-react' item.pk %}" class="reactions">
+        {% csrf_token %}
+        <button name="kind" value="like" class="chip {% if item.my_reaction == 1 %}on{% endif %}" aria-label="پسندیدم" title="پسندیدم">{% icon "like" 16 %} <span class="likes">{{ item.likes }}</span></button>
+        <button name="kind" value="dislike" class="chip {% if item.my_reaction == -1 %}on dislike{% endif %}" aria-label="نپسندیدم" title="نپسندیدم">{% icon "dislike" 16 %} <span class="dislikes">{{ item.dislikes }}</span></button>
+      </form>
+      {% for answer in item.replies.all %}
+        <div class="reply"><strong>{{ answer.user.get_full_name|default:answer.user.username }}</strong>
+          {% if answer.user_id == article.author_id %}<span class="badge ok">نویسنده مقاله</span>{% endif %}
+          <span class="muted">{{ answer.created_at|date:"Y/m/d H:i" }}</span>
+          <div>{{ answer.message|linebreaksbr }}</div></div>
+      {% endfor %}
+      <details>
+        <summary>{% icon "message" 15 %} پاسخ دادن</summary>
+        <form method="post" action="{% url 'feedback-reply' item.pk %}">
+          {% csrf_token %}
+          <textarea name="message" rows="2" maxlength="1000" required aria-label="متن پاسخ"></textarea>
+          <button type="submit">ارسال پاسخ</button>
+        </form>
+      </details>
     </div>
   {% empty %}<p class="muted">بازخوردی ثبت نشده است.</p>{% endfor %}
   <form method="post" action="{% url 'article-feedback' article.pk %}">

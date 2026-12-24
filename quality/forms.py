@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Feedback
+from .models import Feedback, Reply
 
 
 class RatingForm(forms.Form):
@@ -16,3 +16,9 @@ class FeedbackForm(forms.ModelForm):
         model = Feedback
         fields = ["kind", "message"]
         widgets = {"message": forms.Textarea(attrs={"rows": 3})}
+
+
+class ReplyForm(forms.ModelForm):
+    class Meta:
+        model = Reply
+        fields = ["message"]
