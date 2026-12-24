@@ -102,3 +102,11 @@ a.card.stat { display: flex; gap: .9rem; align-items: center; }
 .btn.accent:hover { background: #B45309; color: #fff; }
 .count { background: var(--accent); color: #fff; border-radius: 99px; padding: 0 .45rem; font-size: .75rem; }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.feedback-item { border-bottom: 1px solid var(--border); padding: .75rem 0; }
+.reactions { display: flex; gap: .4rem; margin: .4rem 0; }
+button.chip { background: var(--surface); color: var(--muted); border-color: var(--border); border-radius: 99px; padding: .1rem .7rem; }
+button.chip:hover { background: var(--primary-soft); color: var(--primary); }
+button.chip.on { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+button.chip.on.dislike { background: var(--accent-soft); color: #92500A; border-color: var(--accent); }
+.reply { background: var(--bg); border-inline-start: 3px solid var(--primary); border-radius: 8px; padding: .4rem .8rem; margin: .4rem 1.5rem .4rem 0; }
+summary { cursor: pointer; color: var(--primary); font-size: .9rem; }
