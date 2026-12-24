@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% load icons %}
 {% block title %}{{ heading }}{% endblock %}
 {% block content %}
 <form method="post" class="card">
-  <h1>{{ heading }}</h1>
+  <h1>{% icon "edit" 24 %} {{ heading }}</h1>
   {% csrf_token %}
   {{ form.as_p }}
-  <button type="submit">ذخیره</button>
+  <button type="submit">{% icon "check" %} ذخیره</button>
 </form>
 {% endblock %}

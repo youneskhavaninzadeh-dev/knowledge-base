@@ -1,12 +1,13 @@
-<div class="card">
+{% load icons %}
+<div class="card article-card">
   <div class="row">
-    <a href="{{ article.get_absolute_url }}"><strong>{{ article.title }}</strong></a>
+    <a href="{{ article.get_absolute_url }}"><h3 style="margin:0">{% icon "book" %} <span>{{ article.title }}</span></h3></a>
     <span>
-      {% if article.status == "draft" %}<span class="badge draft">پیش‌نویس</span>{% endif %}
-      <span class="badge">کیفیت {{ article.quality_score }}</span>
+      {% if article.status == "draft" %}<span class="badge draft">{% icon "edit" 13 %} پیش‌نویس</span>{% endif %}
+      <span class="badge ok">{% icon "shield" 13 %} کیفیت {{ article.quality_score }}</span>
       {% if article.category %}<span class="badge">{{ article.category }}</span>{% endif %}
     </span>
   </div>
   <div>{% if snippet %}{{ snippet }}{% else %}{{ article.summary }}{% endif %}</div>
-  <div class="muted">{{ article.author.get_full_name|default:article.author.username }} · {{ article.updated_at|date:"Y/m/d H:i" }}</div>
+  <div class="muted">{% icon "user" 14 %} {{ article.author.get_full_name|default:article.author.username }} · {% icon "clock" 14 %} {{ article.updated_at|date:"Y/m/d H:i" }}</div>
 </div>

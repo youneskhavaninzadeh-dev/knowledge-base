@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load icons %}
 {% block content %}
 <div class="row">
-  <h1>مقالات</h1>
-  {% if user.can_write %}<a class="btn" href="{% url 'article-create' %}">مقاله جدید</a>{% endif %}
+  <h1>{% icon "book" 24 %} مقالات</h1>
+  {% if user.can_write %}<a class="btn" href="{% url 'article-create' %}">{% icon "plus" %} مقاله جدید</a>{% endif %}
 </div>
 {% for article in page %}
   {% include "articles/card.html" %}

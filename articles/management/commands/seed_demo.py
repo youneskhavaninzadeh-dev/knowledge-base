@@ -7,7 +7,7 @@ from articles.forms import ArticleForm
 from articles.models import Article, Category
 from versioning.services import save_form
 
-DEMO_PASSWORD = "Demo-Pass-1234"
+DEMO_PASSWORD = "1234"
 USERS = [
     ("admin", User.Role.ADMIN, "مدیر", "سامانه"),
     ("author", User.Role.AUTHOR, "نویسنده", "نمونه"),
