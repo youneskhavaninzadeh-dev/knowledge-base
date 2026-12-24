@@ -11,7 +11,7 @@ class AuthorChoiceField(forms.ModelChoiceField):
 
 
 class SearchForm(forms.Form):
-    SORTS = [("relevance", "مرتبط‌ترین"), ("newest", "جدیدترین"), ("oldest", "قدیمی‌ترین")]
+    SORTS = [("relevance", "مرتبط‌ترین"), ("newest", "جدیدترین"), ("oldest", "قدیمی‌ترین"), ("quality", "باکیفیت‌ترین")]
 
     q = forms.CharField(label="عبارت", required=False, max_length=200)
     category = forms.ModelChoiceField(Category.objects.all(), label="دسته", required=False)
@@ -21,4 +21,5 @@ class SearchForm(forms.Form):
     )
     date_from = forms.DateField(label="تغییر از", required=False, widget=forms.DateInput(attrs={"type": "date"}))
     date_to = forms.DateField(label="تغییر تا", required=False, widget=forms.DateInput(attrs={"type": "date"}))
+    min_quality = forms.IntegerField(label="حداقل کیفیت", required=False, min_value=0, max_value=100)
     sort = forms.ChoiceField(label="مرتب‌سازی", choices=SORTS, required=False)
