@@ -43,6 +43,13 @@
   بررسی، تأیید یا رد می‌کند. بعد از ساخت حساب، متن آماده نام کاربری و رمز نمایش
   داده می‌شود و مدیر آن را دستی ایمیل می‌کند. سامانه خودش ایمیلی نمی‌فرستد.
 
+مرحله چهارم (اصلاحات و امکانات):
+- کادر جستجوی خانه: متن «دنبال چه موضوعی هستید؟» و دکمه آیکونی سمت راست.
+- رفع خطای ثبت امتیاز: علت «database is locked» در SQLite هنگام نوشتن هم‌زمان بود.
+- پس از تغییر رمز، کاربر خارج می‌شود، به صفحه خانه می‌رود و با رمز جدید وارد می‌شود.
+- بازخوردها زیر مقاله برای همه خوانندگان آن دیده می‌شوند، با لایک، دیس‌لایک و پاسخ.
+- نقش چهارم «نویسنده و خواننده» (دسترسی آن فعلاً با «نویسنده» یکسان است).
+
 4) ساختار پروژه
 config (تنظیمات)، accounts (کاربران)، articles (محتوا)، tags، search،
 versioning، quality (امتیاز و بازخورد)، stars، home، ui (آیکون‌ها)، tests، e2e، docs
@@ -57,7 +64,8 @@ versioning، quality (امتیاز و بازخورد)، stars، home، ui (آی�
 شاخه‌ها: main و feature/content، feature/tags، feature/search،
 feature/versioning، feature/quality-rating، feature/tests، feature/docs،
 feature/theme، feature/home-and-stars، feature/user-management، fix/layout،
-feature/iranyekan-font، feature/account-requests
+feature/iranyekan-font، feature/account-requests، fix/home-search،
+fix/sqlite-lock-and-password، feature/feedback-replies، feature/author-reader-role
 هر شاخه با merge --no-ff به main برگشته است. برای دیدن تاریخچه:
     git log --oneline --graph
 مخزن عمومی GitHub:
@@ -81,6 +89,8 @@ feature/iranyekan-font، feature/account-requests
 ساخت کاربر، تغییر رمز، ستاره و دسترسی‌ها با اسکریپت جداگانه بررسی شد.
 
 بعد از مرحله سوم 6 تست دوباره موفق شدند و درخواست حساب با اسکریپت بررسی شد.
+
+بعد از مرحله چهارم 6 تست دوباره موفق شدند و موارد بالا با اسکریپت بررسی شدند.
 
 8) محدودیت‌ها
 - تنظیمات برای استفاده محلی است (DEBUG روشن)؛ برای سرور واقعی باید DEBUG
