@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "articles",
     "tags",
     "search",
+    "versioning",
 ]
 
 MIDDLEWARE = [

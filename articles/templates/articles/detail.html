@@ -15,6 +15,7 @@
 <div class="row">
   <div>
     {% if can_edit %}<a class="btn" href="{% url 'article-edit' article.pk %}">ویرایش</a>{% endif %}
+    {% if can_edit %}<a class="btn secondary" href="{% url 'article-history' article.pk %}">تاریخچه</a>{% endif %}
     <!-- actions -->
   </div>
   {% if user.is_kb_admin %}

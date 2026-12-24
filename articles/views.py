@@ -6,6 +6,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_POST
 
+from versioning.services import EditConflict, current_number, save_form
+
 from .forms import ArticleForm
 from .models import Article
 from .rendering import render_markdown
@@ -40,7 +42,7 @@ def article_create(request):
     form = ArticleForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         form.instance.author = request.user
-        article = form.save()
+        article = save_form(form, request.user, form.cleaned_data["change_note"] or "ایجاد مقاله")
         messages.success(request, "مقاله ساخته شد.")
         return redirect(article)
     return render(request, "articles/form.html", {"form": form, "heading": "مقاله جدید"})
@@ -51,11 +53,17 @@ def article_edit(request, pk):
     article = get_visible_article(request, pk)
     if not article.can_edit(request.user):
         raise PermissionDenied
-    form = ArticleForm(request.POST or None, instance=article)
+    form = ArticleForm(request.POST or None, instance=article, initial={"base_version": current_number(article)})
     if request.method == "POST" and form.is_valid():
-        article = form.save()
-        messages.success(request, "تغییرات ذخیره شد.")
-        return redirect(article)
+        try:
+            article = save_form(
+                form, request.user, form.cleaned_data["change_note"], form.cleaned_data["base_version"] or 0
+            )
+        except EditConflict:
+            form.add_error(None, "این مقاله پس از باز کردن فرم تغییر کرده است. صفحه را تازه کنید و دوباره ویرایش کنید.")
+        else:
+            messages.success(request, "تغییرات ذخیره شد.")
+            return redirect(article)
     return render(request, "articles/form.html", {"form": form, "heading": "ویرایش مقاله"})
 
 

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}نسخه {{ version.number }}{% endblock %}
+{% block content %}
+<h1>تغییرات نسخه {{ version.number }}</h1>
+<p><a href="{% url 'article-history' article.pk %}">بازگشت به تاریخچه</a></p>
+<div class="card diff">{% for kind, line in lines %}<span class="{{ kind }}">{{ line|default:" " }}</span>{% endfor %}</div>
+{% endblock %}
