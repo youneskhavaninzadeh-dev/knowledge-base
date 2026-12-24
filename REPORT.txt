@@ -36,6 +36,13 @@
 - صفحه «حساب من» و تغییر رمز توسط خود کاربر، با یادآوری پس از اولین ورود
 - ستاره‌دار کردن مقاله و صفحه «ستاره‌دارها»
 
+مرحله سوم:
+- فونت IRANYekan (فایل‌ها در static/fonts). چون فونت تجاری است (fontiran.com) در Git
+  و GitHub قرار نگرفته است. برای استفاده رسمی، مجوز معتبر لازم است.
+- درخواست حساب کاربری از صفحه خانه (ایمیل اجباری). مدیر در منوی «درخواست‌ها»
+  بررسی، تأیید یا رد می‌کند. بعد از ساخت حساب، متن آماده نام کاربری و رمز نمایش
+  داده می‌شود و مدیر آن را دستی ایمیل می‌کند. سامانه خودش ایمیلی نمی‌فرستد.
+
 4) ساختار پروژه
 config (تنظیمات)، accounts (کاربران)، articles (محتوا)، tags، search،
 versioning، quality (امتیاز و بازخورد)، stars، home، ui (آیکون‌ها)، tests، e2e، docs
@@ -49,7 +56,8 @@ versioning، quality (امتیاز و بازخورد)، stars، home، ui (آی�
 6) تغییرات نسخه (Git)
 شاخه‌ها: main و feature/content، feature/tags، feature/search،
 feature/versioning، feature/quality-rating، feature/tests، feature/docs،
-feature/theme، feature/home-and-stars، feature/user-management، fix/layout
+feature/theme، feature/home-and-stars، feature/user-management، fix/layout،
+feature/iranyekan-font، feature/account-requests
 هر شاخه با merge --no-ff به main برگشته است. برای دیدن تاریخچه:
     git log --oneline --graph
 مخزن عمومی GitHub:
@@ -71,6 +79,8 @@ feature/theme، feature/home-and-stars، feature/user-management، fix/layout
 
 بعد از مرحله دوم هر 3 تست Unit و 3 سناریوی E2E دوباره اجرا و موفق شدند.
 ساخت کاربر، تغییر رمز، ستاره و دسترسی‌ها با اسکریپت جداگانه بررسی شد.
+
+بعد از مرحله سوم 6 تست دوباره موفق شدند و درخواست حساب با اسکریپت بررسی شد.
 
 8) محدودیت‌ها
 - تنظیمات برای استفاده محلی است (DEBUG روشن)؛ برای سرور واقعی باید DEBUG
