@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block content %}
+<section class="hero compact">
+  <div>
+    <h1>سلام {{ user.first_name|default:user.username }}، خوش آمدید</h1>
+    <form class="hero-search" method="get" action="{% url 'search' %}">
+      <input type="text" name="q" placeholder="دنبال چه دانشی هستید؟" aria-label="عبارت جستجو">
+      <button type="submit">{% icon "search" %} بگرد</button>
+    </form>
+  </div>
+</section>
+<section class="cards">
+  <a class="card stat" href="{% url 'article-list' %}"><span class="feature-icon">{% icon "book" 28 %}</span><span><strong>{{ article_count }}</strong>مقاله</span></a>
+  <a class="card stat" href="{% url 'tag-list' %}"><span class="feature-icon">{% icon "tag" 28 %}</span><span><strong>{{ tag_count }}</strong>تگ</span></a>
+  <a class="card stat" href="{% url 'starred' %}"><span class="feature-icon amber">{% icon "star" 28 %}</span><span><strong>{{ star_count }}</strong>ستاره‌دار من</span></a>
+</section>
+{% if user.can_write %}
+<div class="actions"><a class="btn" href="{% url 'article-create' %}">{% icon "plus" %} مقاله جدید</a></div>
+{% endif %}
+<h2>{% icon "clock" 22 %} تازه‌ترین‌ها</h2>
+{% for article in recent %}{% include "articles/card.html" %}{% empty %}<div class="card empty">هنوز مقاله‌ای نیست.</div>{% endfor %}
+{% if best %}
+<h2>{% icon "shield" 22 %} باکیفیت‌ترین‌ها</h2>
+<div class="cards">
+  {% for article in best %}<a class="card" href="{{ article.get_absolute_url }}"><strong>{{ article.title }}</strong><div class="muted">کیفیت {{ article.quality_score }} از ۱۰۰</div></a>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}
