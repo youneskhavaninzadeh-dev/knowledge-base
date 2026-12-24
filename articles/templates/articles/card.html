@@ -1,0 +1,11 @@
+<div class="card">
+  <div class="row">
+    <a href="{{ article.get_absolute_url }}"><strong>{{ article.title }}</strong></a>
+    <span>
+      {% if article.status == "draft" %}<span class="badge draft">پیش‌نویس</span>{% endif %}
+      {% if article.category %}<span class="badge">{{ article.category }}</span>{% endif %}
+    </span>
+  </div>
+  <div>{% if snippet %}{{ snippet }}{% else %}{{ article.summary }}{% endif %}</div>
+  <div class="muted">{{ article.author.get_full_name|default:article.author.username }} · {{ article.updated_at|date:"Y/m/d H:i" }}</div>
+</div>

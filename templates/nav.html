@@ -1,0 +1,2 @@
+<a href="{% url 'article-list' %}">مقالات</a>
+{% if user.is_kb_admin and user.is_staff %}<a href="{% url 'admin:index' %}">مدیریت</a>{% endif %}

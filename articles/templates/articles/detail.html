@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<article class="card">
+  <div class="row">
+    <h1>{{ article.title }}</h1>
+    {% if article.status == "draft" %}<span class="badge draft">پیش‌نویس</span>{% endif %}
+  </div>
+  <div class="muted">{{ article.author.get_full_name|default:article.author.username }} · آخرین تغییر {{ article.updated_at|date:"Y/m/d H:i" }}{% if article.category %} · {{ article.category }}{% endif %}</div>
+  <!-- meta -->
+  {% if article.summary %}<p><em>{{ article.summary }}</em></p>{% endif %}
+  <div class="body">{{ body_html }}</div>
+</article>
+<div class="row">
+  <div>
+    {% if can_edit %}<a class="btn" href="{% url 'article-edit' article.pk %}">ویرایش</a>{% endif %}
+    <!-- actions -->
+  </div>
+  {% if user.is_kb_admin %}
+  <form method="post" action="{% url 'article-delete' article.pk %}" onsubmit="return confirm('مقاله برای همیشه حذف شود؟')">
+    {% csrf_token %}<button class="secondary">حذف</button>
+  </form>
+  {% endif %}
+</div>
+<!-- sections -->
+{% endblock %}
