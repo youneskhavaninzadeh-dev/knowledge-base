@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load jalali_tags %}
 {% load icons %}
 {% block title %}درخواست‌های حساب{% endblock %}
 {% block content %}
@@ -7,7 +8,7 @@
 <div class="card">
   <div class="row">
     <h3>{% icon "user" %} {{ item.first_name }} {{ item.last_name }}</h3>
-    <span class="muted">{% icon "clock" 14 %} {{ item.created_at|date:"Y/m/d H:i" }}</span>
+    <span class="muted">{% icon "clock" 14 %} {{ item.created_at|jalali }}</span>
   </div>
   <div>{{ item.department }} / {{ item.job_title }}</div>
   <div class="muted"><bdi>{{ item.email }}</bdi>{% if item.phone %} · <bdi>{{ item.phone }}</bdi>{% endif %}</div>
