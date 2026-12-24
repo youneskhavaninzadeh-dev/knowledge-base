@@ -1,5 +1,11 @@
-<a href="{% url 'article-list' %}">مقالات</a>
-<a href="{% url 'tag-list' %}">تگ‌ها</a>
-<a href="{% url 'search' %}">جستجو</a>
-{% if user.can_write %}<a href="{% url 'quality-report' %}">گزارش کیفیت</a>{% endif %}
-{% if user.is_kb_admin and user.is_staff %}<a href="{% url 'admin:index' %}">مدیریت</a>{% endif %}
+{% load icons %}
+{% with page=request.resolver_match.url_name %}
+<a href="/" {% if page == "home" %}class="active"{% endif %}>{% icon "home" %} خانه</a>
+<a href="{% url 'article-list' %}" {% if page == "article-list" %}class="active"{% endif %}>{% icon "book" %} مقالات</a>
+<a href="{% url 'tag-list' %}" {% if page == "tag-list" %}class="active"{% endif %}>{% icon "tag" %} تگ‌ها</a>
+<a href="{% url 'search' %}" {% if page == "search" %}class="active"{% endif %}>{% icon "search" %} جستجو</a>
+{% if user.can_write %}<a href="{% url 'quality-report' %}" {% if page == "quality-report" %}class="active"{% endif %}>{% icon "chart" %} گزارش کیفیت</a>{% endif %}
+{% if user.is_kb_admin and user.is_staff %}<a href="{% url 'admin:index' %}">{% icon "settings" %} مدیریت</a>{% endif %}
+{% endwith %}
+<a href="#" title="{{ user.get_role_display }}">{% icon "user" %} {{ user.get_full_name|default:user.username }}</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">{% icon "logout" %} خروج</button></form>

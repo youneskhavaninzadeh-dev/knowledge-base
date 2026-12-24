@@ -1,26 +1,28 @@
-{% load static %}
+{% load static icons %}
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}خانه{% endblock %} | پایگاه دانش</title>
+  <link rel="icon" href="{% static 'logo.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'app.css' %}">
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">پایگاه دانش سازمانی</a>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="{% static 'logo.svg' %}" alt="">پایگاه دانش سازمانی</a>
     <nav>
       {% if user.is_authenticated %}
         {% include "nav.html" %}
-        <span class="who">{{ user.get_full_name|default:user.username }} ({{ user.get_role_display }})</span>
-        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">خروج</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">{% icon "login" %} ورود به حساب</a>
       {% endif %}
     </nav>
   </header>
   <main>
-    {% for message in messages %}<div class="msg {{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% for message in messages %}<div class="msg {{ message.tags }}">{% if message.tags == "error" %}{% icon "alert" %}{% else %}{% icon "check" %}{% endif %} {{ message }}</div>{% endfor %}
     {% block content %}{% endblock %}
   </main>
+  <footer>سامانه مدیریت دانش سازمانی</footer>
 </body>
 </html>

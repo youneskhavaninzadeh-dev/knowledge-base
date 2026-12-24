@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load icons %}
 {% block title %}جستجو{% endblock %}
 {% block content %}
-<h1>جستجوی پیشرفته</h1>
+<h1>{% icon "search" 24 %} جستجوی پیشرفته</h1>
 <form method="get" class="card">
   {{ form.non_field_errors }}
   <div class="grid">
     {% for field in form %}<div>{{ field.label_tag }} {{ field }} {{ field.errors }}</div>{% endfor %}
-    <div><button type="submit">جستجو</button></div>
+    <div><button type="submit">{% icon "search" %} جستجو</button></div>
   </div>
 </form>
 {% if page %}

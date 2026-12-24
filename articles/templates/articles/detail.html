@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load icons %}
 {% load quality_tags %}
 {% block title %}{{ article.title }}{% endblock %}
 {% block content %}
@@ -13,15 +14,13 @@
   {% if article.summary %}<p><em>{{ article.summary }}</em></p>{% endif %}
   <div class="body">{{ body_html }}</div>
 </article>
-<div class="row">
-  <div>
-    {% if can_edit %}<a class="btn" href="{% url 'article-edit' article.pk %}">ویرایش</a>{% endif %}
-    {% if can_edit %}<a class="btn secondary" href="{% url 'article-history' article.pk %}">تاریخچه</a>{% endif %}
+<div class="actions">
+    {% if can_edit %}<a class="btn" href="{% url 'article-edit' article.pk %}">{% icon "edit" %} ویرایش</a>{% endif %}
+    {% if can_edit %}<a class="btn secondary" href="{% url 'article-history' article.pk %}">{% icon "history" %} تاریخچه</a>{% endif %}
     <!-- actions -->
-  </div>
   {% if user.is_kb_admin %}
   <form method="post" action="{% url 'article-delete' article.pk %}" onsubmit="return confirm('مقاله برای همیشه حذف شود؟')">
-    {% csrf_token %}<button class="secondary">حذف</button>
+    {% csrf_token %}<button class="danger">{% icon "trash" %} حذف</button>
   </form>
   {% endif %}
 </div>

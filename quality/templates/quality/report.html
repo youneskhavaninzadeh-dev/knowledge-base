@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% load icons %}
 {% block title %}گزارش کیفیت{% endblock %}
 {% block content %}
-<h1>گزارش کیفیت</h1>
+<h1>{% icon "chart" 24 %} گزارش کیفیت</h1>
 <p class="muted">مقالاتی که بیشتر به بازبینی نیاز دارند بالاتر هستند.</p>
-<div class="card">
+<div class="card table-wrap">
 <table>
   <tr><th>مقاله</th><th>نویسنده</th><th>امتیاز کیفیت</th><th>بازخورد باز</th></tr>
   {% for a in articles %}
