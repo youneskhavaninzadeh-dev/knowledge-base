@@ -41,7 +41,8 @@ versioning، quality (امتیاز و بازخورد)، tests، e2e، docs
 feature/versioning، feature/quality-rating، feature/tests، feature/docs
 هر شاخه با merge --no-ff به main برگشته است. برای دیدن تاریخچه:
     git log --oneline --graph
-وضعیت GitHub: هنوز push نشده است.
+مخزن عمومی GitHub:
+    https://github.com/youneskhavaninzadeh-dev/knowledge-base
 
 7) تست‌ها
 تست Unit (فایل tests/test_unit.py) - هر 3 موفق:
