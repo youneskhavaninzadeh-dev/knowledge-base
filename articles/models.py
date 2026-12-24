@@ -33,6 +33,7 @@ class Article(models.Model):
     body = models.TextField("متن (Markdown)")
     category = models.ForeignKey(Category, verbose_name="دسته", null=True, blank=True, on_delete=models.SET_NULL)
     status = models.CharField("وضعیت", max_length=10, choices=Status.choices, default=Status.DRAFT)
+    tags = models.ManyToManyField("tags.Tag", verbose_name="تگ‌ها", blank=True, related_name="articles")
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="articles")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}تگ {{ tag.name }}{% endblock %}
+{% block content %}
+<h1>تگ: {{ tag.name }}</h1>
+{% for article in articles %}{% include "articles/card.html" %}{% empty %}<div class="card">مقاله‌ای نیست.</div>{% endfor %}
+{% endblock %}

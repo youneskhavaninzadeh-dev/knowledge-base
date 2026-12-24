@@ -7,6 +7,7 @@
     {% if article.status == "draft" %}<span class="badge draft">پیش‌نویس</span>{% endif %}
   </div>
   <div class="muted">{{ article.author.get_full_name|default:article.author.username }} · آخرین تغییر {{ article.updated_at|date:"Y/m/d H:i" }}{% if article.category %} · {{ article.category }}{% endif %}</div>
+  <div>{% for tag in article.tags.all %}<a class="tag" href="{% url 'tag-detail' tag.pk %}">{{ tag.name }}</a>{% endfor %}</div>
   <!-- meta -->
   {% if article.summary %}<p><em>{{ article.summary }}</em></p>{% endif %}
   <div class="body">{{ body_html }}</div>
