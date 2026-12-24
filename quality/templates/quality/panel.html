@@ -1,0 +1,28 @@
+<section class="card" id="quality">
+  <h2>کیفیت مقاله: <span id="quality-score">{{ parts.total }}</span> از ۱۰۰</h2>
+  <div class="muted">امتیاز کاربران {{ parts.ratings }}/60 · کامل بودن {{ parts.completeness }}/25 · تازگی {{ parts.freshness }}/15</div>
+  <div>میانگین رأی: <span id="rating-average">{{ stats.average|floatformat:1|default:"—" }}</span> ({{ stats.count }} رأی)</div>
+  {% if can_rate %}
+  <form method="post" action="{% url 'article-rate' article.pk %}">
+    {% csrf_token %}
+    {{ rating_form.score.label_tag }} {{ rating_form.score }}
+    <button type="submit">{% if my_rating %}تغییر امتیاز{% else %}ثبت امتیاز{% endif %}</button>
+  </form>
+  {% endif %}
+</section>
+<section class="card" id="feedback">
+  <h2>بازخورد</h2>
+  {% for item in feedback %}
+    <div class="row">
+      <div><span class="badge">{{ item.get_kind_display }}</span> {{ item.message }}
+        <span class="muted">— {{ item.user.get_full_name|default:item.user.username }}</span></div>
+      {% if item.resolved %}<span class="badge">رسیدگی شد</span>
+      {% elif can_edit %}<form method="post" action="{% url 'feedback-resolve' item.pk %}">{% csrf_token %}<button class="secondary">رسیدگی شد</button></form>{% endif %}
+    </div>
+  {% empty %}<p class="muted">بازخوردی ثبت نشده است.</p>{% endfor %}
+  <form method="post" action="{% url 'article-feedback' article.pk %}">
+    {% csrf_token %}
+    {{ feedback_form.as_p }}
+    <button type="submit">ارسال بازخورد</button>
+  </form>
+</section>

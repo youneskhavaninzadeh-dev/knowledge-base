@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}گزارش کیفیت{% endblock %}
+{% block content %}
+<h1>گزارش کیفیت</h1>
+<p class="muted">مقالاتی که بیشتر به بازبینی نیاز دارند بالاتر هستند.</p>
+<div class="card">
+<table>
+  <tr><th>مقاله</th><th>نویسنده</th><th>امتیاز کیفیت</th><th>بازخورد باز</th></tr>
+  {% for a in articles %}
+  <tr><td><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></td><td>{{ a.author.get_full_name|default:a.author.username }}</td><td>{{ a.quality_score }}</td><td>{{ a.open_feedback }}</td></tr>
+  {% empty %}<tr><td colspan="4">مقاله‌ای نیست.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

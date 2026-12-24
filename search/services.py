@@ -2,11 +2,12 @@ from articles.models import Article
 
 from . import engine
 
-ORDERINGS = {"newest": "-updated_at", "oldest": "updated_at"}
+ORDERINGS = {"newest": "-updated_at", "oldest": "updated_at", "quality": "-quality_score"}
 FILTERS = {
     "category": "category",
     "tag": "tags",
     "author": "author",
+    "min_quality": "quality_score__gte",
     "date_from": "updated_at__date__gte",
     "date_to": "updated_at__date__lte",
 }

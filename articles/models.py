@@ -35,6 +35,7 @@ class Article(models.Model):
     status = models.CharField("وضعیت", max_length=10, choices=Status.choices, default=Status.DRAFT)
     tags = models.ManyToManyField("tags.Tag", verbose_name="تگ‌ها", blank=True, related_name="articles")
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="articles")
+    quality_score = models.PositiveSmallIntegerField("امتیاز کیفیت", default=0, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

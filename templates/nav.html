@@ -1,4 +1,5 @@
 <a href="{% url 'article-list' %}">مقالات</a>
 <a href="{% url 'tag-list' %}">تگ‌ها</a>
 <a href="{% url 'search' %}">جستجو</a>
+{% if user.can_write %}<a href="{% url 'quality-report' %}">گزارش کیفیت</a>{% endif %}
 {% if user.is_kb_admin and user.is_staff %}<a href="{% url 'admin:index' %}">مدیریت</a>{% endif %}

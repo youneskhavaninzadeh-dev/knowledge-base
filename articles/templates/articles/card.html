@@ -3,6 +3,7 @@
     <a href="{{ article.get_absolute_url }}"><strong>{{ article.title }}</strong></a>
     <span>
       {% if article.status == "draft" %}<span class="badge draft">پیش‌نویس</span>{% endif %}
+      <span class="badge">کیفیت {{ article.quality_score }}</span>
       {% if article.category %}<span class="badge">{{ article.category }}</span>{% endif %}
     </span>
   </div>
