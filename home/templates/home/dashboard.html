@@ -5,8 +5,8 @@
   <div>
     <h1>سلام {{ user.first_name|default:user.username }}، خوش آمدید</h1>
     <form class="hero-search" method="get" action="{% url 'search' %}">
-      <input type="text" name="q" placeholder="دنبال چه دانشی هستید؟" aria-label="عبارت جستجو">
-      <button type="submit">{% icon "search" %} بگرد</button>
+      <button type="submit" aria-label="جستجو" title="جستجو">{% icon "search" 20 %}</button>
+      <input type="text" name="q" placeholder="دنبال چه موضوعی هستید؟" aria-label="عبارت جستجو">
     </form>
   </div>
 </section>
