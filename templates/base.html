@@ -15,6 +15,7 @@
       {% if user.is_authenticated %}
         {% include "nav.html" %}
       {% else %}
+        <a href="{% url 'request-account' %}">{% icon "user-plus" %} درخواست حساب</a>
         <a href="{% url 'login' %}">{% icon "login" %} ورود به حساب</a>
       {% endif %}
     </nav>

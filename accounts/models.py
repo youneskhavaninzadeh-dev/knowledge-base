@@ -22,3 +22,25 @@ class User(AbstractUser):
     @property
     def can_write(self):
         return self.is_kb_admin or self.role == self.Role.AUTHOR
+
+
+class AccountRequest(models.Model):
+    """A visitor's request for an account; an administrator reviews it."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "در انتظار بررسی"
+        APPROVED = "approved", "تأیید شده"
+        REJECTED = "rejected", "رد شده"
+
+    first_name = models.CharField("نام", max_length=60)
+    last_name = models.CharField("نام خانوادگی", max_length=60)
+    email = models.EmailField("ایمیل")
+    department = models.CharField("واحد سازمانی", max_length=80)
+    job_title = models.CharField("سمت", max_length=80)
+    phone = models.CharField("تلفن", max_length=20, blank=True)
+    note = models.TextField("توضیحات", max_length=500, blank=True)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]

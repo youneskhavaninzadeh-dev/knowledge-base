@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}ارسال مشخصات ورود{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{% icon "check" 24 %} حساب ساخته شد</h1>
+  <div class="msg warning">{% icon "alert" %} <span>سامانه ایمیلی نمی‌فرستد. متن زیر را به <bdi>{{ email }}</bdi> ارسال کنید. این صفحه فقط همین یک بار نمایش داده می‌شود.</span></div>
+  <textarea id="mail-text" rows="9" readonly>{{ text }}</textarea>
+  <p class="actions">
+    <a class="btn" href="{{ mailto }}">{% icon "message" %} باز کردن در برنامه ایمیل</a>
+    <button type="button" class="secondary" onclick="const t=document.getElementById('mail-text');t.select();navigator.clipboard.writeText(t.value);this.textContent='کپی شد'">کپی متن</button>
+    <a class="btn secondary" href="{% url 'request-list' %}">بازگشت به درخواست‌ها</a>
+  </p>
+</div>
+{% endblock %}

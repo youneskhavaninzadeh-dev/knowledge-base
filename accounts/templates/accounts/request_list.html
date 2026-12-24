@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}درخواست‌های حساب{% endblock %}
+{% block content %}
+<h1>{% icon "user-plus" 24 %} درخواست‌های حساب کاربری</h1>
+{% for item in pending %}
+<div class="card">
+  <div class="row">
+    <h3>{% icon "user" %} {{ item.first_name }} {{ item.last_name }}</h3>
+    <span class="muted">{% icon "clock" 14 %} {{ item.created_at|date:"Y/m/d H:i" }}</span>
+  </div>
+  <div>{{ item.department }} / {{ item.job_title }}</div>
+  <div class="muted"><bdi>{{ item.email }}</bdi>{% if item.phone %} · <bdi>{{ item.phone }}</bdi>{% endif %}</div>
+  {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+  <div class="actions" style="margin:.5rem 0 0">
+    <a class="btn" href="{% url 'request-approve' item.pk %}">{% icon "check" %} بررسی و ساخت حساب</a>
+    <form method="post" action="{% url 'request-reject' item.pk %}" onsubmit="return confirm('درخواست رد شود؟')">{% csrf_token %}<button class="danger">{% icon "trash" %} رد درخواست</button></form>
+  </div>
+</div>
+{% empty %}<div class="card empty">{% icon "check" 40 %}<p>درخواست بررسی‌نشده‌ای وجود ندارد.</p></div>{% endfor %}
+{% if done %}
+<h2>{% icon "history" 22 %} بررسی‌شده‌ها</h2>
+<div class="card table-wrap">
+<table>
+  <tr><th>نام</th><th>ایمیل</th><th>نتیجه</th></tr>
+  {% for item in done %}<tr><td>{{ item.first_name }} {{ item.last_name }}</td><td><bdi>{{ item.email }}</bdi></td><td><span class="badge {% if item.status == 'approved' %}ok{% else %}warn{% endif %}">{{ item.get_status_display }}</span></td></tr>{% endfor %}
+</table>
+</div>
+{% endif %}
+{% endblock %}

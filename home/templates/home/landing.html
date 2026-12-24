@@ -13,7 +13,8 @@
     <p><label for="id_username">نام کاربری</label><input type="text" name="username" id="id_username" autocomplete="username" required></p>
     <p><label for="id_password">رمز عبور</label><input type="password" name="password" id="id_password" autocomplete="current-password" required></p>
     <button type="submit">{% icon "login" %} ورود</button>
-    <p class="muted">حساب کاربری را مدیر سامانه می‌سازد.</p>
+    <p class="muted">حساب کاربری ندارید؟</p>
+    <a class="btn accent" href="{% url 'request-account' %}">{% icon "user-plus" %} درخواست حساب کاربری</a>
   </form>
 </section>
 <section class="cards">
