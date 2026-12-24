@@ -2,6 +2,7 @@ from functools import wraps
 from urllib.parse import quote
 
 from django.contrib import messages
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import PasswordChangeView
 from django.core.exceptions import PermissionDenied
@@ -60,12 +61,13 @@ def profile(request):
 
 class ChangePasswordView(PasswordChangeView):
     template_name = "accounts/password.html"
-    success_url = reverse_lazy("profile")
+    success_url = reverse_lazy("home")
 
     def form_valid(self, form):
         form.user.must_change_password = False
-        response = super().form_valid(form)  # saves and keeps the user signed in
-        messages.success(self.request, "رمز عبور شما تغییر کرد.")
+        response = super().form_valid(form)
+        logout(self.request)  # the user signs in again with the new password
+        messages.success(self.request, "رمز عبور تغییر کرد. با رمز جدید وارد شوید.")
         return response
 
 
