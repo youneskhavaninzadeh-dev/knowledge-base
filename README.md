@@ -1,0 +1,11 @@
+# Knowledge Base
+
+Persian (RTL) organisational knowledge base: articles, tags, full-text search, versioning, quality scores and feedback.
+
+```powershell
+.\run.ps1                                        # http://127.0.0.1:8000
+.\.venv\Scripts\python manage.py test tests      # unit tests
+.\.venv\Scripts\python manage.py test e2e        # end-to-end (needs Edge, or set E2E_BROWSER=chrome)
+```
+
+Work report: `REPORT.txt`. E2E scenarios: `docs/E2E_SCENARIOS.txt`.
