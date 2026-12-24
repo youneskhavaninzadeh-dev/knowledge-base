@@ -1,7 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
-db.sqlite3
+db.sqlite3*
 .secret_key
 test-artifacts/
 # Proprietary font (fontiran.com licence): keep it local, never publish it.
