@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load jalali_tags %}
 {% load icons %}
 {% block title %}تاریخچه {{ article.title }}{% endblock %}
 {% block content %}
@@ -10,7 +11,7 @@
   <tr>
     <td><a href="{% url 'version-detail' article.pk v.number %}">نسخه {{ v.number }}</a></td>
     <td>{{ v.editor.get_full_name|default:v.editor.username }}</td>
-    <td>{{ v.created_at|date:"Y/m/d H:i" }}</td>
+    <td>{{ v.created_at|jalali }}</td>
     <td>{{ v.note }}</td>
     <td>{% if not forloop.first %}
       <form method="post" action="{% url 'version-restore' article.pk v.number %}">{% csrf_token %}<button class="secondary">{% icon "history" %} بازگردانی</button></form>

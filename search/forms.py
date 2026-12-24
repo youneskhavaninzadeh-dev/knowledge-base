@@ -3,11 +3,27 @@ from django.contrib.auth import get_user_model
 
 from articles.models import Category
 from tags.models import Tag
+from ui.jalali import parse
 
 
 class AuthorChoiceField(forms.ModelChoiceField):
     def label_from_instance(self, obj):
         return obj.get_full_name() or obj.username
+
+
+class JalaliDateField(forms.CharField):
+    """Typed as a Solar Hijri date, cleaned to a Gregorian one for the database."""
+
+    widget = forms.TextInput(attrs={"placeholder": "1405/10/03", "dir": "ltr", "inputmode": "numeric"})
+
+    def clean(self, value):
+        value = super().clean(value)
+        if not value:
+            return None
+        try:
+            return parse(value)
+        except ValueError:
+            raise forms.ValidationError("تاریخ را به شکل 1405/10/03 وارد کنید.")
 
 
 class SearchForm(forms.Form):
@@ -19,7 +35,7 @@ class SearchForm(forms.Form):
     author = AuthorChoiceField(
         get_user_model().objects.filter(articles__isnull=False).distinct(), label="نویسنده", required=False
     )
-    date_from = forms.DateField(label="تغییر از", required=False, widget=forms.DateInput(attrs={"type": "date"}))
-    date_to = forms.DateField(label="تغییر تا", required=False, widget=forms.DateInput(attrs={"type": "date"}))
+    date_from = JalaliDateField(label="تغییر از (شمسی)", required=False)
+    date_to = JalaliDateField(label="تغییر تا (شمسی)", required=False)
     min_quality = forms.IntegerField(label="حداقل کیفیت", required=False, min_value=0, max_value=100)
     sort = forms.ChoiceField(label="مرتب‌سازی", choices=SORTS, required=False)
