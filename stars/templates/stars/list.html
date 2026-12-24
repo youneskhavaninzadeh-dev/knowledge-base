@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}ستاره‌دارها{% endblock %}
+{% block content %}
+<h1><span class="star-mark">{% icon "star" 24 %}</span> مقالات ستاره‌دار</h1>
+{% for article in articles %}{% include "articles/card.html" %}
+{% empty %}<div class="card empty">{% icon "star" 40 %}<p>هنوز مقاله‌ای را ستاره‌دار نکرده‌اید.</p></div>{% endfor %}
+{% endblock %}

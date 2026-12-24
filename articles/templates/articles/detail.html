@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load icons %}
+{% load icons star_tags %}
 {% load quality_tags %}
 {% block title %}{{ article.title }}{% endblock %}
 {% block content %}
@@ -15,6 +15,10 @@
   <div class="body">{{ body_html }}</div>
 </article>
 <div class="actions">
+  {% is_starred article as starred %}
+  <form method="post" action="{% url 'article-star' article.pk %}">{% csrf_token %}
+    <button class="star {% if starred %}on{% endif %}">{% icon "star" %} {% if starred %}ستاره‌دار شده{% else %}ستاره‌دار کردن{% endif %}</button>
+  </form>
     {% if can_edit %}<a class="btn" href="{% url 'article-edit' article.pk %}">{% icon "edit" %} ویرایش</a>{% endif %}
     {% if can_edit %}<a class="btn secondary" href="{% url 'article-history' article.pk %}">{% icon "history" %} تاریخچه</a>{% endif %}
     <!-- actions -->

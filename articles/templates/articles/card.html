@@ -1,7 +1,8 @@
-{% load icons %}
+{% load icons star_tags %}
+{% is_starred article as starred %}
 <div class="card article-card">
   <div class="row">
-    <a href="{{ article.get_absolute_url }}"><h3 style="margin:0">{% icon "book" %} <span>{{ article.title }}</span></h3></a>
+    <a href="{{ article.get_absolute_url }}"><h3 style="margin:0">{% icon "book" %} <span>{{ article.title }}</span>{% if starred %}<span class="star-mark" title="ستاره‌دار">{% icon "star" %}</span>{% endif %}</h3></a>
     <span>
       {% if article.status == "draft" %}<span class="badge draft">{% icon "edit" 13 %} پیش‌نویس</span>{% endif %}
       <span class="badge ok">{% icon "shield" 13 %} کیفیت {{ article.quality_score }}</span>

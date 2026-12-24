@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load icons static %}
+{% block content %}
+<section class="hero">
+  <div>
+    <img class="logo" src="{% static 'logo.svg' %}" alt="لوگوی پایگاه دانش">
+    <h1>دانش سازمان، یک‌جا و همیشه در دسترس</h1>
+    <p>دستورالعمل‌ها و تجربه‌های همکاران را بنویسید، پیدا کنید و با بازخورد بهتر کنید.</p>
+  </div>
+  <form method="post" action="{% url 'login' %}" class="card">
+    <h2>{% icon "lock" 22 %} ورود کاربران</h2>
+    {% csrf_token %}
+    <p><label for="id_username">نام کاربری</label><input type="text" name="username" id="id_username" autocomplete="username" required></p>
+    <p><label for="id_password">رمز عبور</label><input type="password" name="password" id="id_password" autocomplete="current-password" required></p>
+    <button type="submit">{% icon "login" %} ورود</button>
+    <p class="muted">حساب کاربری را مدیر سامانه می‌سازد.</p>
+  </form>
+</section>
+<section class="cards">
+  <div class="card"><span class="feature-icon">{% icon "book" 28 %}</span><h3>مقالات منظم</h3><p class="muted">دسته‌بندی و تگ برای مرتب نگه داشتن محتوا.</p></div>
+  <div class="card"><span class="feature-icon">{% icon "search" 28 %}</span><h3>جستجوی هوشمند</h3><p class="muted">جستجوی متنی فارسی با فیلترهای پیشرفته.</p></div>
+  <div class="card"><span class="feature-icon">{% icon "history" 28 %}</span><h3>تاریخچه نسخه‌ها</h3><p class="muted">دیدن تغییرات و بازگرداندن نسخه‌های قبلی.</p></div>
+  <div class="card"><span class="feature-icon amber">{% icon "star" 28 %}</span><h3>کیفیت و بازخورد</h3><p class="muted">امتیازدهی، گزارش خطا و مقالات ستاره‌دار.</p></div>
+</section>
+{% endblock %}

@@ -3,6 +3,7 @@
 <a href="/" {% if page == "home" %}class="active"{% endif %}>{% icon "home" %} خانه</a>
 <a href="{% url 'article-list' %}" {% if page == "article-list" %}class="active"{% endif %}>{% icon "book" %} مقالات</a>
 <a href="{% url 'tag-list' %}" {% if page == "tag-list" %}class="active"{% endif %}>{% icon "tag" %} تگ‌ها</a>
+<a href="{% url 'starred' %}" {% if page == "starred" %}class="active"{% endif %}>{% icon "star" %} ستاره‌دارها</a>
 <a href="{% url 'search' %}" {% if page == "search" %}class="active"{% endif %}>{% icon "search" %} جستجو</a>
 {% if user.can_write %}<a href="{% url 'quality-report' %}" {% if page == "quality-report" %}class="active"{% endif %}>{% icon "chart" %} گزارش کیفیت</a>{% endif %}
 {% if user.is_kb_admin and user.is_staff %}<a href="{% url 'admin:index' %}">{% icon "settings" %} مدیریت</a>{% endif %}
