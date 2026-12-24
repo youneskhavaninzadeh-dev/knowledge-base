@@ -26,9 +26,19 @@
   بالا نشان می‌دهد.
 - بازخورد: پیشنهاد، گزارش خطا، محتوای قدیمی؛ با وضعیت «رسیدگی شد».
 
+ظاهر و امکانات اضافه‌شده (مرحله دوم):
+- قالب رنگی برند: Primary #0F766E، Accent #D97706، پس‌زمینه #F4F6F5، کارت #FFFFFF،
+  متن #111827، متن فرعی #6B7280، خطوط #D1D5DB
+- لوگو، آیکون‌های SVG داخلی (بدون نیاز به اینترنت) و طراحی سازگار با موبایل
+- صفحه خانه: معرفی و فرم ورود برای مهمان؛ داشبورد با آمار و جستجو برای کاربر
+- مدیریت کاربران توسط مدیر: ساخت، ویرایش، غیرفعال‌سازی و تعیین رمز
+  (ثبت‌نام آزاد وجود ندارد)
+- صفحه «حساب من» و تغییر رمز توسط خود کاربر، با یادآوری پس از اولین ورود
+- ستاره‌دار کردن مقاله و صفحه «ستاره‌دارها»
+
 4) ساختار پروژه
 config (تنظیمات)، accounts (کاربران)، articles (محتوا)، tags، search،
-versioning، quality (امتیاز و بازخورد)، tests، e2e، docs
+versioning، quality (امتیاز و بازخورد)، stars، home، ui (آیکون‌ها)، tests، e2e، docs
 
 5) اجرا
     cd D:\SoftwDevelop\knowledge-base
@@ -38,7 +48,8 @@ versioning، quality (امتیاز و بازخورد)، tests، e2e، docs
 
 6) تغییرات نسخه (Git)
 شاخه‌ها: main و feature/content، feature/tags، feature/search،
-feature/versioning، feature/quality-rating، feature/tests، feature/docs
+feature/versioning، feature/quality-rating، feature/tests، feature/docs،
+feature/theme، feature/home-and-stars، feature/user-management، fix/layout
 هر شاخه با merge --no-ff به main برگشته است. برای دیدن تاریخچه:
     git log --oneline --graph
 مخزن عمومی GitHub:
@@ -57,6 +68,9 @@ feature/versioning، feature/quality-rating، feature/tests، feature/docs
 اجرای نمایشی با مرورگر قابل‌دیدن Edge نیز انجام شد: هر 3 سناریو موفق.
 بررسی جانبی دسترسی‌ها (403/404)، پاک‌سازی اسکریپت و به‌روزرسانی ایندکس
 جستجو نیز موفق بود.
+
+بعد از مرحله دوم هر 3 تست Unit و 3 سناریوی E2E دوباره اجرا و موفق شدند.
+ساخت کاربر، تغییر رمز، ستاره و دسترسی‌ها با اسکریپت جداگانه بررسی شد.
 
 8) محدودیت‌ها
 - تنظیمات برای استفاده محلی است (DEBUG روشن)؛ برای سرور واقعی باید DEBUG
