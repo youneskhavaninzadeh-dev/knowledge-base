@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}تاریخچه {{ article.title }}{% endblock %}
+{% block content %}
+<h1>تاریخچه: <a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h1>
+<div class="card">
+<table>
+  <tr><th>نسخه</th><th>ویرایشگر</th><th>زمان</th><th>توضیح تغییر</th><th></th></tr>
+  {% for v in versions %}
+  <tr>
+    <td><a href="{% url 'version-detail' article.pk v.number %}">نسخه {{ v.number }}</a></td>
+    <td>{{ v.editor.get_full_name|default:v.editor.username }}</td>
+    <td>{{ v.created_at|date:"Y/m/d H:i" }}</td>
+    <td>{{ v.note }}</td>
+    <td>{% if not forloop.first %}
+      <form method="post" action="{% url 'version-restore' article.pk v.number %}">{% csrf_token %}<button class="secondary">بازگردانی</button></form>
+    {% else %}<span class="badge">فعلی</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

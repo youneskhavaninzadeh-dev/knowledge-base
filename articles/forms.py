@@ -8,6 +8,9 @@ from .models import Article
 class ArticleForm(forms.ModelForm):
     tag_names = forms.CharField(label="تگ‌ها (با ویرگول جدا کنید)", required=False)
 
+    change_note = forms.CharField(label="توضیح تغییر", required=False, max_length=200)
+    base_version = forms.IntegerField(required=False, widget=forms.HiddenInput)
+
     class Meta:
         model = Article
         fields = ["title", "summary", "category", "status", "body"]
