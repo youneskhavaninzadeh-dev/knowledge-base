@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}جستجو{% endblock %}
+{% block content %}
+<h1>جستجوی پیشرفته</h1>
+<form method="get" class="card">
+  {{ form.non_field_errors }}
+  <div class="grid">
+    {% for field in form %}<div>{{ field.label_tag }} {{ field }} {{ field.errors }}</div>{% endfor %}
+    <div><button type="submit">جستجو</button></div>
+  </div>
+</form>
+{% if page %}
+  <p class="muted" id="result-count">{{ page.paginator.count }} نتیجه</p>
+  {% for article, snippet in results %}
+    {% include "articles/card.html" %}
+  {% empty %}
+    <div class="card">نتیجه‌ای پیدا نشد.</div>
+  {% endfor %}
+  {% if page.has_previous %}<a href="?{{ params }}&page={{ page.previous_page_number }}">قبلی</a>{% endif %}
+  {% if page.has_next %}<a href="?{{ params }}&page={{ page.next_page_number }}">بعدی</a>{% endif %}
+{% endif %}
+{% endblock %}
