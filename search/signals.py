@@ -1,4 +1,4 @@
-from django.db.models.signals import m2m_changed, post_delete, post_save
+from django.db.models.signals import m2m_changed, post_delete, post_save, pre_delete
 from django.dispatch import receiver
 
 from articles.models import Article
@@ -28,3 +28,14 @@ def tag_renamed(sender, instance, created, **kwargs):
     if not created:
         for article in instance.articles.all():
             engine.index(article)
+
+
+@receiver(pre_delete, sender=Tag)
+def tag_deleting(sender, instance, **kwargs):
+    instance._affected_articles = list(instance.articles.all())
+
+
+@receiver(post_delete, sender=Tag)
+def tag_deleted(sender, instance, **kwargs):
+    for article in instance._affected_articles:
+        engine.index(article)

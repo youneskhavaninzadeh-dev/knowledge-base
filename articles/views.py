@@ -60,7 +60,7 @@ def article_edit(request, pk):
                 form, request.user, form.cleaned_data["change_note"], form.cleaned_data["base_version"] or 0
             )
         except EditConflict:
-            form.add_error(None, "این مقاله پس از باز کردن فرم تغییر کرده است. صفحه را تازه کنید و دوباره ویرایش کنید.")
+            form.add_error(None, "این مقاله پس از باز کردن فرم تغییر کرده است. متن خود را کپی کنید، صفحه ویرایش را دوباره باز کنید و تغییرات را اعمال کنید.")
         else:
             messages.success(request, "تغییرات ذخیره شد.")
             return redirect(article)
