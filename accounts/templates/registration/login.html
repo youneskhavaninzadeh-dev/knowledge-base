@@ -1,11 +1,13 @@
 {% extends "base.html" %}
+{% load icons static %}
 {% block title %}ورود{% endblock %}
 {% block content %}
-<form method="post" class="card narrow">
-  <h1>ورود به پایگاه دانش</h1>
+<form method="post" action="{% url 'login' %}" class="card narrow">
+  <p style="text-align:center"><img src="{% static 'logo.svg' %}" width="72" height="72" alt="لوگوی پایگاه دانش"></p>
+  <h1>{% icon "lock" 24 %} ورود به پایگاه دانش</h1>
   {% csrf_token %}
   {{ form.as_p }}
   <input type="hidden" name="next" value="{{ next }}">
-  <button type="submit">ورود</button>
+  <button type="submit">{% icon "login" %} ورود</button>
 </form>
 {% endblock %}

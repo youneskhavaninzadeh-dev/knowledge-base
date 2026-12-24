@@ -21,6 +21,7 @@
   </header>
   <main>
     {% for message in messages %}<div class="msg {{ message.tags }}">{% if message.tags == "error" %}{% icon "alert" %}{% else %}{% icon "check" %}{% endif %} {{ message }}</div>{% endfor %}
+    {% if user.must_change_password %}<div class="msg warning">{% icon "alert" %} <span>رمز فعلی را مدیر تعیین کرده است. <a href="{% url 'password-change' %}">همین حالا رمز خود را تغییر دهید</a>.</span></div>{% endif %}
     {% block content %}{% endblock %}
   </main>
   <footer>سامانه مدیریت دانش سازمانی</footer>
