@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <h1>مقالات</h1>
+  {% if user.can_write %}<a class="btn" href="{% url 'article-create' %}">مقاله جدید</a>{% endif %}
+</div>
+{% for article in page %}
+  {% include "articles/card.html" %}
+{% empty %}
+  <div class="card">هنوز مقاله‌ای وجود ندارد.</div>
+{% endfor %}
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">قبلی</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}">بعدی</a>{% endif %}
+{% endblock %}
