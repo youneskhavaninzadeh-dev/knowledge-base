@@ -4,3 +4,5 @@ __pycache__/
 db.sqlite3
 .secret_key
 test-artifacts/
+# Proprietary font (fontiran.com licence): keep it local, never publish it.
+static/fonts/
