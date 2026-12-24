@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}کاربران{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>{% icon "users" 24 %} کاربران</h1>
+  <a class="btn" href="{% url 'user-create' %}">{% icon "user-plus" %} کاربر جدید</a>
+</div>
+<div class="card table-wrap">
+<table>
+  <tr><th>نام</th><th>نام کاربری</th><th>واحد / سمت</th><th>نقش</th><th>وضعیت</th><th></th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.get_full_name|default:"—" }}</td>
+    <td dir="ltr">{{ u.username }}</td>
+    <td>{{ u.department|default:"—" }}{% if u.job_title %} / {{ u.job_title }}{% endif %}</td>
+    <td>{{ u.get_role_display }}</td>
+    <td>{% if u.is_active %}<span class="badge ok">فعال</span>{% else %}<span class="badge warn">غیرفعال</span>{% endif %}</td>
+    <td>{% if user.is_superuser or not u.is_superuser %}<a href="{% url 'user-edit' u.pk %}">{% icon "edit" %} ویرایش</a>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

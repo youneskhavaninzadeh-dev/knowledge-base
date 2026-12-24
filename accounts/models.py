@@ -9,6 +9,11 @@ class User(AbstractUser):
         READER = "reader", "خواننده"
 
     role = models.CharField("نقش", max_length=10, choices=Role.choices, default=Role.READER)
+    department = models.CharField("واحد سازمانی", max_length=80, blank=True)
+    job_title = models.CharField("سمت", max_length=80, blank=True)
+    phone = models.CharField("تلفن", max_length=20, blank=True)
+    # Set when someone else chose the password; cleared when the user changes it.
+    must_change_password = models.BooleanField(default=False)
 
     @property
     def is_kb_admin(self):

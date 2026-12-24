@@ -7,6 +7,7 @@ from home.views import home
 urlpatterns = [
     path("", home, name="home"),
     path("admin/", admin.site.urls),
+    path("", include("accounts.urls")),
     path("", include("stars.urls")),
     path("", include("articles.urls")),
     path("", include("tags.urls")),

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}حساب من{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>{% icon "user" 24 %} حساب من</h1>
+  <table>
+    <tr><th>نام</th><td>{{ user.get_full_name|default:"—" }}</td></tr>
+    <tr><th>نام کاربری</th><td>{{ user.username }}</td></tr>
+    <tr><th>ایمیل</th><td>{{ user.email|default:"—" }}</td></tr>
+    <tr><th>واحد</th><td>{{ user.department|default:"—" }}</td></tr>
+    <tr><th>سمت</th><td>{{ user.job_title|default:"—" }}</td></tr>
+    <tr><th>تلفن</th><td>{{ user.phone|default:"—" }}</td></tr>
+    <tr><th>نقش</th><td>{{ user.get_role_display }}</td></tr>
+  </table>
+  <p><a class="btn" href="{% url 'password-change' %}">{% icon "lock" %} تغییر رمز عبور</a></p>
+</div>
+{% endblock %}

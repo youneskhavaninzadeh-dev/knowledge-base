@@ -47,7 +47,7 @@ class ScenarioTests(StaticLiveServerTestCase):
         page.locator("#id_username").fill(username)
         page.locator("#id_password").fill(PASSWORD)
         page.get_by_role("button", name="ورود").click()
-        expect(page.get_by_role("heading", name="مقالات")).to_be_visible()
+        expect(page.get_by_role("button", name="خروج")).to_be_visible()
         return page
 
     def publish(self, page, title, body, tags=""):
@@ -70,7 +70,7 @@ class ScenarioTests(StaticLiveServerTestCase):
 
         reader = self.login("reader")
         expect(reader.get_by_role("link", name="مقاله جدید")).to_have_count(0)
-        reader.get_by_role("link", name="جستجو").click()
+        reader.get_by_role("link", name="جستجو", exact=True).click()
         reader.locator("#id_q").fill("امانت كتاب")  # Arabic kaf on purpose
         reader.get_by_role("button", name="جستجو").click()
         expect(reader.locator("#result-count")).to_have_text("1 نتیجه")

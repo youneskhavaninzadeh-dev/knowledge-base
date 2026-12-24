@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<form method="post" class="card" autocomplete="off">
+  <h1>{% icon "user-plus" 24 %} {{ heading }}</h1>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="grid" style="align-items:start">
+    {% for field in form %}<div>{{ field.label_tag }} {{ field }} {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}{{ field.errors }}</div>{% endfor %}
+  </div>
+  <p class="actions"><button type="submit">{% icon "check" %} ذخیره کاربر</button> <a class="btn secondary" href="{% url 'user-list' %}">انصراف</a></p>
+</form>
+{% endblock %}
